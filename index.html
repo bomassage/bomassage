@@ -2018,6 +2018,11 @@ document.addEventListener('DOMContentLoaded', function() {
         e.stopPropagation();
         langList.classList.toggle('open');
     });
+    const pageTitles = {
+        en: 'BoMassage | Private Massage in Munich-Sendling',
+        de: 'BoMassage | Sanfte Massage München-Sendling',
+        zh: 'BoMassage | 慕尼黑森德林私人按摩',
+    };
     function applyLang(targetLang, persist) {
         const option = document.querySelector('.lang-option[data-lang="' + targetLang + '"]');
         if (!option) return;
@@ -2028,6 +2033,9 @@ document.addEventListener('DOMContentLoaded', function() {
         allLangBlocks.forEach(block => {
             block.classList.toggle('active', block.dataset.lang === targetLang);
         });
+        if (typeof pageTitles !== 'undefined' && pageTitles[targetLang]) {
+            document.title = pageTitles[targetLang];
+        }
         if (persist) {
             try { localStorage.setItem('siteLang', targetLang); } catch(e) {}
         }

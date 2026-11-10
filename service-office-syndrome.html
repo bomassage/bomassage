@@ -1430,6 +1430,67 @@
                 width: 100%;
             }
         }
+
+        /* ===== 其他按摩项目推荐 ===== */
+        .detail-more-title {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 1.4rem;
+        }
+        .detail-more-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.1rem;
+            margin-bottom: 4rem;
+        }
+        .detail-more-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .detail-more-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .detail-more-card:hover img {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+        }
+        .detail-more-name {
+            margin-top: 0.6rem;
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            text-align: left;
+        }
+        .detail-more-card:hover .detail-more-name {
+            color: var(--pale-teal);
+        }
+        @media screen and (max-width: 860px) {
+            .detail-more-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 1rem;
+                padding-bottom: 0.5rem;
+                scrollbar-width: none;
+            }
+            .detail-more-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .detail-more-card {
+                flex: 0 0 52%;
+                scroll-snap-align: start;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1644,6 +1705,33 @@ Vorderseite: keine, nur in Sonderfällen.</div>
             </div>
         </div>
     </section>
+    <section class="detail-wrap detail-more">
+        <div class="lang-content active" data-lang="en"><h2 class="detail-more-title">Other Treatments</h2></div>
+        <div class="lang-content" data-lang="de"><h2 class="detail-more-title">Weitere Behandlungen</h2></div>
+        <div class="lang-content" data-lang="zh"><h2 class="detail-more-title">其他按摩项目</h2></div>
+        <div class="detail-more-grid">
+            <a href="service-deep-tissue.html" class="detail-more-card">
+                <img src="assets/service-deep-tissue.jpg" alt="Deep Tissue & Sports Massage">
+                <div class="detail-more-name"><span class="lang-content active" data-lang="en">Deep Tissue & Sports Massage</span><span class="lang-content" data-lang="de">Tiefengewebe- & Sportmassage</span><span class="lang-content" data-lang="zh">深层组织和运动按摩</span></div>
+            </a>
+            <a href="service-aroma.html" class="detail-more-card">
+                <img src="assets/service-aroma.jpg" alt="Aromatherapy Relaxation Massage">
+                <div class="detail-more-name"><span class="lang-content active" data-lang="en">Aromatherapy Relaxation Massage</span><span class="lang-content" data-lang="de">Aromatherapie Entspannungsmassage</span><span class="lang-content" data-lang="zh">芳香SPA放松按摩</span></div>
+            </a>
+            <a href="service-healing-touch.html" class="detail-more-card">
+                <img src="assets/service-healing-touch.jpg" alt="Healing Touch Massage">
+                <div class="detail-more-name"><span class="lang-content active" data-lang="en">Healing Touch Massage</span><span class="lang-content" data-lang="de">Heilsame Berührungsmassage</span><span class="lang-content" data-lang="zh">疗愈按摩</span></div>
+            </a>
+            <a href="service-thai.html" class="detail-more-card">
+                <img src="assets/service-thai.jpg" alt="Thai & Traditional Asian Massage">
+                <div class="detail-more-name"><span class="lang-content active" data-lang="en">Thai & Traditional Asian Massage</span><span class="lang-content" data-lang="de">Thai- & Traditionelle Asiatische Massage</span><span class="lang-content" data-lang="zh">泰式中式融合按摩</span></div>
+            </a>
+            <a href="service-custom.html" class="detail-more-card">
+                <img src="assets/service-custom.jpg" alt="Custom Massage Tailored For You">
+                <div class="detail-more-name"><span class="lang-content active" data-lang="en">Custom Massage Tailored For You</span><span class="lang-content" data-lang="de">Individuell angepasste Massage</span><span class="lang-content" data-lang="zh">专属定制按摩方案</span></div>
+            </a>
+        </div>
+    </section>
     <footer id="siteFooter">
         <div class="footer-columns">
             <div class="footer-col">
@@ -1853,6 +1941,11 @@ document.addEventListener('DOMContentLoaded', function() {
         e.stopPropagation();
         langList.classList.toggle('open');
     });
+    const pageTitles = {
+        en: 'Office Syndrome Massage | BoMassage München',
+        de: 'Office-Syndrom-Massage | BoMassage München',
+        zh: '办公室综合症按摩 | BoMassage 慕尼黑',
+    };
     function applyLang(targetLang, persist) {
         const option = document.querySelector('.lang-option[data-lang="' + targetLang + '"]');
         if (!option) return;
@@ -1863,6 +1956,9 @@ document.addEventListener('DOMContentLoaded', function() {
         allLangBlocks.forEach(block => {
             block.classList.toggle('active', block.dataset.lang === targetLang);
         });
+        if (typeof pageTitles !== 'undefined' && pageTitles[targetLang]) {
+            document.title = pageTitles[targetLang];
+        }
         if (persist) {
             try { localStorage.setItem('siteLang', targetLang); } catch(e) {}
         }
