@@ -1225,6 +1225,43 @@
             }
         }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "name": "BoMassage",
+  "description": "Private, gentle massage practice in München-Sendling. By appointment only.",
+  "telephone": "+4915203246639",
+  "email": "bobwoo007@gmail.com",
+  "priceRange": "€55–€120",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "An d. Stemmerwiese",
+    "postalCode": "81373",
+    "addressLocality": "München",
+    "addressCountry": "DE"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
+  "sameAs": [
+    "https://instagram.com/bobin.ng"
+  ]
+}
+    </script>
 </head>
 <body>
     <!-- 侧边导航遮罩+菜单 -->
@@ -1867,13 +1904,13 @@
             © 2026 BoMassage München | Alle Rechte vorbehalten
         </div>
     </footer>
-    <a href="https://wa.me/4915203246639" target="_blank" rel="noopener noreferrer" class="book-float lang-content active" data-lang="en">
+    <a href="https://wa.me/4915203246639?text=Hello%2C%20I%27d%20like%20to%20book%20a%20massage." target="_blank" rel="noopener noreferrer" class="book-float lang-content active" data-lang="en">
         <i class="fa-brands fa-whatsapp"></i> Book Now
     </a>
-    <a href="https://wa.me/4915203246639" target="_blank" rel="noopener noreferrer" class="book-float lang-content" data-lang="de">
+    <a href="https://wa.me/4915203246639?text=Hallo%2C%20ich%20m%C3%B6chte%20gerne%20eine%20Massage%20buchen." target="_blank" rel="noopener noreferrer" class="book-float lang-content" data-lang="de">
         <i class="fa-brands fa-whatsapp"></i> Termin buchen
     </a>
-    <a href="https://wa.me/4915203246639" target="_blank" rel="noopener noreferrer" class="book-float lang-content" data-lang="zh">
+    <a href="https://wa.me/4915203246639?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E6%8C%89%E6%91%A9%E3%80%82" target="_blank" rel="noopener noreferrer" class="book-float lang-content" data-lang="zh">
         <i class="fa-brands fa-whatsapp"></i> 立即预约
     </a>
 
@@ -1944,9 +1981,18 @@ document.addEventListener('DOMContentLoaded', function() {
             heroSlides[heroIndex].classList.add('active');
             heroDotEls[heroIndex].classList.add('active');
         }
-        setInterval(() => {
-            showHeroSlide((heroIndex + 1) % heroSlides.length);
-        }, 3000);
+        let heroPaused = false;
+        const heroBanner = document.getElementById('home');
+        if (heroBanner) {
+            heroBanner.addEventListener('mouseenter', () => { heroPaused = true; });
+            heroBanner.addEventListener('mouseleave', () => { heroPaused = false; });
+        }
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion) {
+            setInterval(() => {
+                if (!heroPaused) showHeroSlide((heroIndex + 1) % heroSlides.length);
+            }, 3000);
+        }
     }
     // 1b. 评价区域：手指滑动 + 圆点指示器
     const reviewGrid = document.getElementById('reviewGrid');
@@ -2033,6 +2079,7 @@ document.addEventListener('DOMContentLoaded', function() {
         allLangBlocks.forEach(block => {
             block.classList.toggle('active', block.dataset.lang === targetLang);
         });
+        document.documentElement.lang = (targetLang === 'zh') ? 'zh-CN' : targetLang;
         if (typeof pageTitles !== 'undefined' && pageTitles[targetLang]) {
             document.title = pageTitles[targetLang];
         }
